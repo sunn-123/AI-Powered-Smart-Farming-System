@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #001f0f, #004d1a);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Particle canvas */
+#particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Glass Card */
+.register-card {
+    position: relative;
+    width: 420px;
+    padding: 40px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(25px);
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(0,255,100,0.3);
+    z-index: 1;
+    transition: 0.2s ease;
+}
+
+/* Gradient Animated Border */
+.register-card::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 20px;
+    padding: 3px;
+    background: linear-gradient(45deg, #00ff88, #00cc66, #00ff88);
+    background-size: 300% 300%;
+    animation: borderAnimation 4s linear infinite;
+    z-index: -1;
+}
+
+@keyframes borderAnimation {
+    0% { background-position: 0% }
+    100% { background-position: 300% }
+}
+
+.typing-text {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #00ff88;
+}
+
+.register-card p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #cfcfcf;
+}
+
+/* Inputs */
+.register-card input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+}
+
+.register-card input:focus {
+    box-shadow: 0 0 10px #00ff88;
+}
+
+/* Button */
+.register-card button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #00ff88, #00aa55);
+    color: white;
+    transition: 0.3s;
+}
+
+.register-card button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #00cc66, #008844);
+}
+
+.extra-links {
+    margin-top: 20px;
+}
+
+.extra-links a {
+    color: #00ff88;
+    text-decoration: none;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farming | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop id="bg-video">
+    <source src="{{ url_for('static', filename='videos/farm.mp4') }}" type="video/mp4">
+</video>
+
+<!-- Overlay -->
+<div class="overlay"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">🌾 SmartFarming AI</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Support</a></li>
+    </ul>
+</nav>
+
+<!-- Login Card -->
+<div class="login-card">
+    <h2>Welcome Farmer</h2>
+    <p>AI Powered Agriculture Platform</p>
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="extra-links">
+        <a href="/register">Create Account</a>
+    </div>
+</div>
+
+</body>
+</html>

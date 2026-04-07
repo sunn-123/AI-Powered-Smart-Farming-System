@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farming | Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<div class="register-card">
+    <h2 class="typing-text"></h2>
+    <p>Create your Smart Farming account</p>
+
+    <form method="POST">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Create Account</button>
+    </form>
+
+    <div class="extra-links">
+        <a href="/login">Already have account?</a>
+    </div>
+</div>
+
+<script>
+/* Typing Animation */
+const text = "Join the Future of AI Farming 🌾";
+let i = 0;
+function typing() {
+    if (i < text.length) {
+        document.querySelector(".typing-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 60);
+    }
+}
+typing();
+
+/* 3D Tilt Effect */
+const card = document.querySelector(".register-card");
+document.addEventListener("mousemove", (e) => {
+    let x = (window.innerWidth / 2 - e.pageX) / 25;
+    let y = (window.innerHeight / 2 - e.pageY) / 25;
+    card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+/* Simple Particle Effect */
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+for(let i=0; i<100; i++){
+    particles.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        r: Math.random()*2,
+        d: Math.random()*1
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "rgba(0,255,120,0.6)";
+    ctx.beginPath();
+    for(let i=0;i<particles.length;i++){
+        let p=particles[i];
+        ctx.moveTo(p.x,p.y);
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2,true);
+    }
+    ctx.fill();
+    update();
+}
+
+function update(){
+    for(let i=0;i<particles.length;i++){
+        let p=particles[i];
+        p.y += p.d;
+        if(p.y > canvas.height){
+            p.y = 0;
+        }
+    }
+}
+
+setInterval(draw, 30);
+</script>
+
+</body>
+</html>

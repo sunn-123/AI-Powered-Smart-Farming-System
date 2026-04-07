@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartFarming AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='elite.css') }}">
+    <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">🌾 SmartFarming AI</div>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#stats">Impact</a></li>
+        <li><a href="/login" class="login-btn">Login</a></li>
+    </ul>
+    <button id="themeToggle">🌙</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="particles"></div>
+    <div class="hero-content">
+        <h1>Revolutionizing Agriculture with AI</h1>
+        <p>Predict crops, detect disease, monitor soil & weather — all powered by intelligent analytics.</p>
+        <div class="hero-buttons">
+            <a href="/register" class="btn-primary">Get Started</a>
+            <a href="/login" class="btn-outline">Login</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+    <h2>Smart Intelligence Platform</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🌱 AI Crop Prediction</h3>
+            <p>Advanced ML model recommends optimal crops.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📸 Disease Detection</h3>
+            <p>Deep CNN detects plant diseases instantly.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🌦 Weather AI</h3>
+            <p>Live weather analytics for farming insights.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Soil Analytics</h3>
+            <p>Interactive dashboards for nutrient tracking.</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="stats">
+    <div class="stat">
+        <h2 class="counter" data-target="98">0</h2>
+        <p>Prediction Accuracy %</p>
+    </div>
+    <div class="stat">
+        <h2 class="counter" data-target="10000">0</h2>
+        <p>Farmers Empowered</p>
+    </div>
+    <div class="stat">
+        <h2 class="counter" data-target="24">0</h2>
+        <p>AI Monitoring</p>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Start Smart Farming Today</h2>
+    <a href="/register" class="btn-primary">Create Account</a>
+</section>
+
+<!-- CHAT BUBBLE -->
+<div class="chat-bubble">💬</div>
+
+<footer>
+    <p>© 2026 SmartFarming AI | Built by Sudeep 🚀</p>
+</footer>
+
+<script src="{{ url_for('static', filename='elite.js') }}"></script>
+</body>
+</html>

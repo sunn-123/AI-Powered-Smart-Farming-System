@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Farming AI Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>🌾 SmartFarming</h2>
+        <ul>
+            <li>🏠 Dashboard</li>
+            <li>🌱 Crop AI</li>
+            <li>📊 Soil</li>
+            <li><a href="/logout">🚪 Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Welcome, </h1>
+            <p>AI Agriculture Assistant</p>
+        </div>
+
+        <!-- Cards -->
+        <div class="top-cards">
+            <div class="card">🌡 {{ temperature or "--" }} °C</div>
+            <div class="card">💧 {{ humidity or "--" }} %</div>
+            <div class="card">🌾 {{ result or "--" }}</div>
+            <div class="card">🧪 {{ fertilizer or "--" }}</div>
+        </div>
+
+        <!-- Crop Form -->
+        <div class="section">
+            <h3>🌱 Crop Recommendation</h3>
+
+            <form action="/predict_crop" method="POST" class="grid-form">
+                <input type="number" name="N" placeholder="Nitrogen" required>
+                <input type="number" name="P" placeholder="Phosphorus" required>
+                <input type="number" name="K" placeholder="Potassium" required>
+                <input type="number" step="any" name="temperature" placeholder="Temperature" required>
+                <input type="number" step="any" name="humidity" placeholder="Humidity" required>
+                <input type="number" step="any" name="ph" placeholder="pH" required>
+                <input type="number" step="any" name="rainfall" placeholder="Rainfall" required>
+
+                <button type="submit">Predict</button>
+            </form>
+        </div>
+
+        <!-- Soil -->
+        <div class="section">
+            <h3>📊 Soil Health</h3>
+
+            <p>
+                N: {{ N or "--" }} |
+                P: {{ P or "--" }} |
+                K: {{ K or "--" }}
+            </p>
+
+            <p class="result">
+                {% if N and P and K %}
+                    {% if N>50 and P>50 and K>50 %}
+                        ✅ Good
+                    {% elif N<30 or P<30 or K<30 %}
+                        ⚠ Poor
+                    {% else %}
+                        🟡 Moderate
+                    {% endif %}
+                {% else %}
+                    --
+                {% endif %}
+            </p>
+
+            <canvas id="soilChart"></canvas>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="section chatbot">
+            <h3>🤖 Assistant</h3>
+
+            <div id="chatBox" class="chat-box"></div>
+
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Ask something...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script id="soil-json" type="application/json">
+    {{ {
+        "N": N|default(0),
+        "P": P|default(0),
+        "K": K|default(0)
+    } | tojson }}
+</script>
+
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+<script>
+async function sendMessage() {
+    let input = document.getElementById("userInput");
+    let chatBox = document.getElementById("chatBox");
+
+    if (input.value.trim() === "") return;
+
+    chatBox.innerHTML += `<div class="user-msg">${input.value}</div>`;
+
+    let res = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: input.value})
+    });
+
+    let data = await res.json();
+
+    chatBox.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>
